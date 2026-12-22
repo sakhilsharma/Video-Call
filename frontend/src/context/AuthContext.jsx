@@ -1,6 +1,6 @@
 import axios from "axios";
 import httpStatus from "http-status";
-import { createContext, useContext, useState  ,useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import server from "../environment";
 
@@ -71,7 +71,7 @@ export const AuthProvider = ({ children }) => { //childern: like what are we pro
                 username: username,
                 password: password
             });
-            //Prmoise selved after 3 second--> test Loader
+            //Promise served after 3 second--> test Loader
             // await new Promise(resolve => setTimeout(resolve, 3000));
 
             console.log(request.data)
@@ -84,7 +84,17 @@ export const AuthProvider = ({ children }) => { //childern: like what are we pro
                 router("/home")
             }
         } catch (err) {
-            throw err;
+            if (err.response) {
+                return {
+                    success: false,
+                    message: err.response.data?.message || "Login failed"
+                };
+            }
+
+            return {
+                success: false,
+                message: "Unable to connect to server"
+            };
         } finally {
             setIsLoading(false);
         }

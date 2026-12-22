@@ -9,7 +9,12 @@ import Paper from '@mui/material/Paper';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import {
+    IconButton,
+    InputAdornment
+} from "@mui/material";
 
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { AuthContext } from '../context/AuthContext';
 import { Snackbar } from '@mui/material';
@@ -29,7 +34,7 @@ export default function Auth() {
     const [name, setName] = React.useState();
     const [error, setError] = React.useState();
     const [message, setMessage] = React.useState();
-
+    const [showPassword, setShowPassword] = React.useState(false);
 
     const [formState, setFormState] = React.useState(0);
     //snack bar implementation
@@ -43,7 +48,10 @@ export default function Auth() {
             if (formState === 0) {
 
                 let result = await handleLogin(username, password)
-
+                if (!result.success) {
+                    setError(result.message || "Wrong credentials");
+                    return;
+                }
 
             }
             if (formState === 1) {
@@ -156,10 +164,23 @@ export default function Auth() {
                                         name="password"
                                         label="Password"
                                         value={password}
-                                        type="password"
+                                        type={showPassword ? "text" : "password"}
                                         onChange={(e) => setPassword(e.target.value)}
-
                                         id="password"
+                                        slotProps={{
+                                            input: {
+                                                endAdornment: (
+                                                    <InputAdornment position="end">
+                                                        <IconButton
+                                                            onClick={() => setShowPassword(!showPassword)}
+                                                            edge="end"
+                                                        >
+                                                            {showPassword ? <VisibilityOff /> : <Visibility />}
+                                                        </IconButton>
+                                                    </InputAdornment>
+                                                ),
+                                            },
+                                        }}
                                     />
 
                                     <p style={{ color: "red" }}>{error}</p>
