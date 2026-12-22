@@ -22,13 +22,19 @@ const login = async (req, res) => {
       user.token = token;
       await user.save();
 
- ///with tokne also return name and username
+      ///with tokne also return name and username
       return res.status(httpStatus.OK).json({
         token: token,
         user: {
           name: user.name,
           username: user.username
         }
+      });
+    }
+    else {
+       return res.status(httpStatus.UNAUTHORIZED).json({
+        success: false,
+        message: "Invalid username or password"
       });
     }
   }
@@ -99,37 +105,37 @@ const addToHistory = async (req, res) => {
   }
 }
 const getUser = async (req, res) => {
-    try {
-        const { token } = req.query;
+  try {
+    const { token } = req.query;
 
-        if (!token) {
-            return res.status(400).json({
-                message: "Token is required"
-            });
-        }
-
-        const user = await User.findOne({ token });
-
-        if (!user) {
-            return res.status(401).json({
-                message: "Invalid token"
-            });
-        }
-
-        return res.status(200).json({
-            user: {
-                name: user.name,
-                username: user.username
-            }
-        });
-
-    } catch (err) {
-        console.log(err);
-
-        return res.status(500).json({
-            message: "Server error"
-        });
+    if (!token) {
+      return res.status(400).json({
+        message: "Token is required"
+      });
     }
+
+    const user = await User.findOne({ token });
+
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid token"
+      });
+    }
+
+    return res.status(200).json({
+      user: {
+        name: user.name,
+        username: user.username
+      }
+    });
+
+  } catch (err) {
+    console.log(err);
+
+    return res.status(500).json({
+      message: "Server error"
+    });
+  }
 };
 
-export { register, login, getUserHistory, addToHistory ,getUser}
+export { register, login, getUserHistory, addToHistory, getUser }
