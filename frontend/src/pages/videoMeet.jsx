@@ -9,12 +9,12 @@ import MicOffIcon from '@mui/icons-material/MicOff'
 import ScreenShareIcon from '@mui/icons-material/ScreenShare';
 import StopScreenShareIcon from '@mui/icons-material/StopScreenShare'
 import ChatIcon from '@mui/icons-material/Chat'
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useContext } from 'react';
 import io from "socket.io-client";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from '@mui/icons-material/Close';
 var connections = {};
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import server from '../environment'
 const server_url = server; //web socket server
 const peerConfigConnections = { //stun servers
@@ -22,16 +22,16 @@ const peerConfigConnections = { //stun servers
         { "urls": "stun:stun.l.google.com:19302" }
     ]
 }
-
+import ShareCopyLink from './shareCopyLink';
 export default function VideoMeetComponent() {
 
     const routeTo = useNavigate();
     //{window.location.href  /*this tells us where are we our address of frontend like:http://localhost:5173/4262 */}
-
+    const [openSnackbar, setOpenSnackbar] = useState(false);
     var socketRef = useRef();
     let socketIdRef = useRef();
-
-
+    const { url } = useParams();
+    const meetingUrl = `${window.location.origin}/${url}`;
     //access or control the real DOM ::useRef
     let localVideoRef = useRef(); //our video gets displayed on this refernce ::creates a ref object.........  ref:{ null }
 
@@ -528,27 +528,77 @@ export default function VideoMeetComponent() {
             <div>
                 {askForUsername === true ?
                     <div className="LobbyArea">
-                        <div className="lobbyCard">
-                            <h2>Enter Into Lobby</h2>
-                            <TextField
-                                id="outlined-basic"
-                                label="Enter Name"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                variant="outlined"
-                            />
-                            {username ? <Button variant="contained" onClick={connect}>
-                                Connect
-                            </Button> :
-                                <Button variant="contained" disabled>
+                        <div className="lobbyContainer">
+
+                            {/* LEFT COLUMN - JOIN LOBBY */}
+                            <div className="lobbyCard">
+                                <h2>Enter Into Lobby</h2>
+                                <p className="lobbySubtitle">
+                                    Enter your name and get ready to connect.
+                                </p>
+
+                                <TextField
+                                    fullWidth
+                                    id="outlined-basic"
+                                    label="Enter Name"
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                    variant="outlined"
+                                />
+
+                                <Button
+                                    variant="contained"
+                                    fullWidth
+                                    disabled={!username.trim()}
+                                    onClick={connect}
+                                >
                                     Connect
                                 </Button>
-                            }
 
-                            <div className="video-container">
-                                <video ref={localVideoRef} autoPlay muted></video>
+                                <div className="video-container">
+                                    <video
+                                        ref={localVideoRef}
+                                        autoPlay
+                                        muted
+                                        playsInline
+                                    ></video>
+                                    <span className="videoLabel">Your Camera Preview</span>
+                                </div>
                             </div>
+
+
+                            {/* RIGHT COLUMN - SHARE LINK */}
+                            <div className="shareCard">
+
+                                <div className="shareImage">
+                                    {/* Add your illustration here */}
+                                    <img
+                                        src="/sharelink.png"
+                                        alt="Video meeting illustration"
+                                    />
+                                </div>
+
+                                <div className="shareContent">
+                                    <h2>Invite People to Join</h2>
+
+                                    <p>
+                                        Want to connect with your friends or colleagues?
+                                        Share your meeting link and let them join your
+                                        video call instantly.
+                                    </p>
+
+                                   <ShareCopyLink meetingUrl={meetingUrl} />
+
+                                    <div className="shareFooter">
+                                        <span>🔒</span>
+                                        Your conversations, your connections.
+                                    </div>
+                                </div>
+
+                            </div>
+
                         </div>
+                        
                     </div>
 
                     : <div className='meetVideoContainer'>

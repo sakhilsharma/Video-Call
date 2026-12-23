@@ -24,7 +24,13 @@ function Home() {
     };
 
     const handleJoinVideoCall = async () => {
-        if (!meetingCode) return;
+        if (!meetingCode) {
+            console.log("Meeting code is missing");
+            return;
+        }
+        else{
+            console.log(meetingCode);
+        }
         await addToUserHistory(meetingCode);
         navigate(`/${meetingCode}`);
     };
