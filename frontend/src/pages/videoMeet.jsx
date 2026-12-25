@@ -22,7 +22,7 @@ const server_url = server; //web socket server
 //         { "urls": "stun:stun.l.google.com:19302" }
 //     ]
 // }
-
+import axios from "axios";
 const getIceServers = async () => {
     try {
         const response = await axios.get(
