@@ -17,11 +17,28 @@ var connections = {};
 import { useNavigate, useParams } from 'react-router-dom';
 import server from '../environment'
 const server_url = server; //web socket server
-const peerConfigConnections = { //stun servers
-    "iceServers": [
-        { "urls": "stun:stun.l.google.com:19302" }
-    ]
-}
+// const peerConfigConnections = { //stun servers
+//     "iceServers": [
+//         { "urls": "stun:stun.l.google.com:19302" }
+//     ]
+// }
+
+const getIceServers = async () => {
+    try {
+        const response = await axios.get(
+            `${server_url}/api/users/turn-credentials`
+        );
+
+        return response.data.iceServers;
+
+    } catch (error) {
+        console.error("Failed to fetch TURN credentials:", error);
+
+        return [
+            { urls: "stun:stun.l.google.com:19302" }
+        ];
+    }
+};
 import ShareCopyLink from './shareCopyLink';
 export default function VideoMeetComponent() {
 
@@ -267,9 +284,12 @@ export default function VideoMeetComponent() {
         }
     }
 
-    let connectToSocketServer = () => {
+    let connectToSocketServer = async () => {
         console.log("connected to scoket :step 1");
 
+        const peerConfigConnections = {
+            iceServers: await getIceServers()
+        };
         //as a connection request is sent it automatically passes the socket/client credentials to backend as parameter
         //for every client/user specific socket.io is crearted by scoket.io package
         socketRef.current = io(server_url);
