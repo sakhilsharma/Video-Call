@@ -236,7 +236,17 @@ export default function VideoMeetComponent() {
 
 
     let gotMessageFromServer = (fromId, message) => {
-        var signal = JSON.parse(message)
+        console.log("SIGNAL RECEIVED FROM:", fromId);
+
+        var signal = JSON.parse(message);
+
+        if (signal.sdp) {
+            console.log("SDP RECEIVED:", signal.sdp.type);
+        }
+
+        if (signal.ice) {
+            console.log("ICE RECEIVED:", signal.ice);
+        }
 
         if (fromId !== socketIdRef.current) {
             if (signal.sdp) {
@@ -262,7 +272,7 @@ export default function VideoMeetComponent() {
 
         //as a connection request is sent it automatically passes the socket/client credentials to backend as parameter
         //for every client/user specific socket.io is crearted by scoket.io package
-        socketRef.current = io.connect(server_url, { secure: false })
+        socketRef.current = io(server_url);
         //created user side scoket 
         //secure is just an header
         socketRef.current.on('signal', gotMessageFromServer);
@@ -287,10 +297,30 @@ export default function VideoMeetComponent() {
                 console.log("Current socket ID:", socketIdRef.current);
                 clients.forEach((socketListId) => {
 
-                    connections[socketListId] = new RTCPeerConnection(peerConfigConnections)
+                    // Don't create a connection with yourself
+                    if (socketListId === socketIdRef.current) return;
+
+                    // Don't recreate existing peer connections
+                    if (connections[socketListId]) return;
+
+                    connections[socketListId] =
+                        new RTCPeerConnection(peerConfigConnections);
+
+
+                    // Monitor WebRTC connection state
+                    connections[socketListId].onconnectionstatechange = () => {
+
+                        console.log(
+                            "Peer:",
+                            socketListId,
+                            "Connection State:",
+                            connections[socketListId].connectionState
+                        );
+                    };
                     // Wait for their ice candidate       
                     connections[socketListId].onicecandidate = function (event) {
                         if (event.candidate != null) {
+                            console.log("ICE candidate generated:", event.candidate);
                             socketRef.current.emit('signal', socketListId, JSON.stringify({ 'ice': event.candidate }))
                         }
                     }
@@ -587,7 +617,7 @@ export default function VideoMeetComponent() {
                                         video call instantly.
                                     </p>
 
-                                   <ShareCopyLink meetingUrl={meetingUrl} />
+                                    <ShareCopyLink meetingUrl={meetingUrl} />
 
                                     <div className="shareFooter">
                                         <span>🔒</span>
@@ -598,7 +628,7 @@ export default function VideoMeetComponent() {
                             </div>
 
                         </div>
-                        
+
                     </div>
 
                     : <div className='meetVideoContainer'>
