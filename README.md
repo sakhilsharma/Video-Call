@@ -38,6 +38,9 @@ WebSockets with Socket.IO	Real-time signaling between clients for connection set
 Window Object Handling	Accessing camera, microphone, and media devices dynamically using navigator.mediaDevices.
 React Component Architecture	Functional hooks-based design for managing state, streams, and UI.
 
+🌐 STUN & TURN Servers
+- STUN Server: Discovers users' public IP addresses and ports to help establish direct peer-to-peer (P2P) connections, including across different networks.
+- TURN Server: Used Metered Open Relay (free TURN service) to Relays audio and video streams when direct P2P connections fail due to restrictive NATs or firewalls, ensuring reliable communication.
 
 🧠 Why This Stack?
 WebRTC & Socket.IO are industry standards for building Zoom-like, WhatsApp Call, or Discord-style real-time apps.
