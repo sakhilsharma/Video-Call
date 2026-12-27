@@ -1,202 +1,22 @@
-/* Remove image, use gradient background */
-.landingPageContainer.noImage {
-  min-height: 100vh;
+/* =====================================
+   HOME PAGE NAVBAR
+===================================== */
 
-  width: 100vw;
-  background: linear-gradient(135deg, #2f2b75, #483d8b);
-  color: white;
-  font-family: 'Segoe UI', sans-serif;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Navbar */
-.landingPageContainer nav {
-  padding: 1.6rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(6px);
-}
-
-.navHeader h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.navlist {
-  display: flex;
-  gap: 1rem;
-  cursor: pointer;
-}
-
-.navlist p,
-.navlist div p {
-  padding: 0.6rem 1.2rem;
-  border-radius: 25px;
-  transition: 0.3s ease;
-  border: 1px solid white;
-  background-color: transparent;
-}
-
-.navlist p:hover,
-.navlist div p:hover {
-  background-color: #FF9839;
-  color: white;
-  border: none;
-}
-
-/* Main Section */
-.landingMainContainer {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 3rem;
-}
-
-.landingTextBlock {
-  max-width: 700px;
-  text-align: center;
-}
-
-.landingTextBlock h1 {
-  font-size: 3.2rem;
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.landingTextBlock .highlight {
-  color: #FF9839;
-}
-
-.landingTextBlock p {
-  font-size: 1.3rem;
-  color: #f0f0f0;
-}
-
-/* CTA Button */
-.landingTextBlock div[role='button'] {
-  background: #FF9839;
-  padding: 1rem 2.2rem;
-  border-radius: 30px;
-  margin-top: 1.6rem;
-  display: inline-block;
-  transition: all 0.3s ease;
-}
-
-.landingTextBlock div[role='button']:hover {
-  background-color: white;
-}
-
-.landingTextBlock div[role='button'] a {
-  text-decoration: none;
-  color: #483d8b;
-  font-size: 1.4rem;
-  font-weight: bold;
-}
-
-.landingMainContainer.withImage {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 3rem 4rem;
-  gap: 2rem;
-}
-
-.landingImage img {
-  height: 60vh;
-  max-width: 100%;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
-}
-
-.landingMainContainer.withImage {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 3rem 4rem;
-  flex-wrap: nowrap;
-  gap: 3rem;
-}
-
-.landingTextBlock {
-  flex: 1;
-  text-align: left;
-}
-
-.landingImage {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.landingImage img {
-  height: auto;
-  max-width: 100%;
-  max-height: 60vh;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
-}
-
-
-/* Responsive */
-@media screen and (max-width: 768px) {
-  .landingMainContainer.withImage {
-    flex-direction: column-reverse;
-    gap:0;
-    text-align: center;
-    padding: 2rem;
-    min-height: 100ch;
-    /* ensures it fills vertical space even with less content */
-    justify-content: center;
-  }
-
-  .landingTextBlock {
-    text-align: center;
-   
-  }
-  .landingTextBlock h1  {
-    font-size: 2rem;
-  }
-  .landingTextBlock>p{
-    font-size: 1rem;
-  }
-
-  .landingImage {
-    margin-top: 2rem;
-    max-height: 7rem;
-  }
-
-  .landingImage img {
-    width: 90%;
-    
-    
-  }
-
-  .navHeader h2 {
-    font-size: 1rem;
-  }
-
-  .navlist {
-    flex-direction: column;
-  }
-}
-
-
-/* ===== Navbar ===== */
 .navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1rem 2rem;
-  background: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.045);
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
 }
 
 .navbar h3 {
@@ -211,6 +31,11 @@
   flex-direction: column;
   gap: 0;
   font-size: 0.7rem;
+  transition: transform 0.25s ease;
+}
+
+.navbar .MuiIconButton-root:hover {
+  transform: translateY(-3px);
 }
 
 .navbar .MuiIconButton-root p {
@@ -219,73 +44,227 @@
   color: #555;
 }
 
-/* ===== Home layout ===== */
+
+/* =====================================
+   HOME PAGE MAIN CONTAINER
+===================================== */
+
 .meetContianer {
   display: flex;
   align-items: center;
-  padding-inline: 20px;
-  min-height: 80vh;
-  gap: 4vw;
   justify-content: center;
-  padding-top: 4rem;
-  padding-bottom: 2rem;
+  padding: 4rem 6%;
+  min-height: 85vh;
+  gap: 5vw;
   flex-wrap: wrap;
+  overflow: hidden;
 }
+
+
+/* =====================================
+   LEFT PANEL
+===================================== */
 
 .leftPanel {
   flex: 1 1 420px;
-  max-width: 520px;
+  max-width: 540px;
   display: flex;
   flex-direction: column;
+
+  animation: homeFadeLeft 0.9s ease both;
 }
 
 .Heading {
-  font-size: 2.1rem;
-  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 750;
   color: #241c45;
   line-height: 1.3;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
 }
 
 .leftPanel h3 {
   font-size: 1rem;
   font-weight: 500;
-  color: #55506b;
-  margin-bottom: 1rem;
+  color: #666078;
+  margin-bottom: 1.2rem;
 }
+
+
+/* =====================================
+   INPUT STYLING
+===================================== */
+
+.leftPanel .MuiInputBase-root {
+  border-radius: 9px;
+  transition: all 0.3s ease;
+}
+
+.leftPanel .MuiInputBase-root.Mui-focused {
+  box-shadow: 0 0 0 4px rgba(91, 66, 198, 0.10);
+}
+
+.leftPanel .MuiInputBase-input {
+  padding: 14px;
+}
+
+
+/* =====================================
+   BUTTON ANIMATIONS
+===================================== */
+
+.leftPanel button {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.leftPanel button:hover {
+  background: linear-gradient(135deg, #5e42c6, #3e2a94);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(62, 42, 148, 0.25);
+}
+
+.leftPanel button:active {
+  transform: scale(0.97);
+}
+
+
+/* =====================================
+   RIGHT PANEL / ILLUSTRATION
+===================================== */
 
 .rightPanel {
   flex: 1 1 380px;
-  max-width: 480px;
+  max-width: 500px;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
+  animation: homeFadeRight 1s ease both;
 }
 
 .rightPanel img {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
   height: auto;
   display: block;
   object-fit: contain;
+
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.07));
+
+  animation: homeFloating 5s ease-in-out infinite;
+  transition: filter 0.3s ease;
 }
 
-@media screen and (max-width: 480px) {
-  .navbar {
-    padding: 10px 16px;
+.rightPanel img:hover {
+  filter: drop-shadow(0 18px 25px rgba(74, 54, 150, 0.14));
+}
+
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes homeFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes homeFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes homeFloating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+  .meetContianer {
+    gap: 2rem;
+    padding: 3rem 5%;
   }
 
   .leftPanel {
-    padding: 24px 16px;
+    flex: 1 1 350px;
+  }
+
+  .rightPanel {
+    flex: 1 1 300px;
+  }
+
+  .rightPanel img {
+    max-width: 350px;
+  }
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .meetContianer {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 65px);
+    padding: 2rem 20px;
+    gap: 2rem;
+  }
+
+  .leftPanel {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 5px;
+    text-align: center;
   }
 
   .Heading {
-    font-size: 20px;
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .leftPanel h3 {
+    font-size: 0.95rem;
   }
 
   .leftPanel .MuiInputBase-input {
     font-size: 15px;
-    padding: 12px 14px;
+    padding: 12px;
   }
 
   .leftPanel button {
@@ -294,61 +273,206 @@
   }
 
   .rightPanel {
-
-    display: inline;
-    width: 0rem;
-
+    display: flex;
+    flex: none;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
   }
 
   .rightPanel img {
-    width: 7rem;
-    max-height: 12vh;
-    border-radius: 4rem;
-    margin-left: -2.5rem;
-    padding: 8px;
-
+    width: 85%;
+    max-width: 260px;
   }
 }
 
-.leftPanel button:hover {
-  background: linear-gradient(135deg, #5e42c6, #3e2a94);
-  transform: scale(1.02);
-  box-shadow: 0 10px 30px rgba(62, 42, 148, 0.45);
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+  .Heading {
+    font-size: 1.45rem;
+  }
+
+  .meetContianer {
+    padding: 1.5rem 15px;
+  }
+
+  .rightPanel img {
+    max-width: 210px;
+  }
 }
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .meetContianer *,
+  .meetContianer *::before,
+  .meetContianer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================
+   AUTHENTICATION LAYOUT
+===================================== */
 
 .auth-layout {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
+  overflow: hidden;
+  background: #ffffff;
 }
+
+/* LEFT SIDE - LOGIN / REGISTER FORM */
 
 .auth-left {
   flex: 1;
-  background-color: #fff;
-  z-index:1000;
-  /* Optional: you can leave this white or add a logo later */
-}
+  min-width: 0;
+  background: #ffffff;
+  z-index: 2;
 
-.auth-right {
-  flex: 1;
-  
-  background-image: url('/connect.png');
-  /* ✅ shown on right side */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  font-weight: bold;
+
+  animation: authFadeLeft 0.8s ease both;
 }
-@media (max-width:520px){
-.auth-right{
-  display:none;
-  z-index:1;
+
+
+/* RIGHT SIDE - ILLUSTRATION */
+
+.auth-right {
+  flex: 1;
+  min-width: 0;
+
+  background-image: url('/connect.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #fafaff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  animation: authFadeRight 1s ease both;
 }
+
+/* Subtle floating effect for illustration */
+.auth-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(119, 91, 210, 0.06),
+    transparent 65%
+  );
+
+  pointer-events: none;
+  animation: authGlow 5s ease-in-out infinite;
 }
-.MuiBox-root {
-  height: 80vh;
+
+
+/* =====================================
+   AUTHENTICATION ANIMATIONS
+===================================== */
+
+@keyframes authFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authFadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes authGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+  .auth-layout {
+    min-height: 100vh;
+  }
+
+  .auth-left {
+    flex: 1;
+    width: 100%;
+  }
+
+  .auth-right {
+    flex: 0.8;
+    background-size: contain;
+  }
+
+}
+
+@media screen and (max-width: 520px) {
+
+  .auth-layout {
+    flex-direction: column;
+  }
+
+  .auth-left {
+    flex: 1;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  /* Keep the illustration visible on mobile */
+  .auth-right {
+    display: none;
+  }
+
+}
+
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .auth-layout *,
+  .auth-layout *::before,
+  .auth-layout *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
