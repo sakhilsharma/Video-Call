@@ -47,7 +47,7 @@ function Home() {
         <>
             <div className="navbar">
                 <div style={{ display: "flex", alignItems: "center" }}>
-                    <h3>Video Call</h3>
+                    <h3>NEXORA</h3>
                 </div>
                 <div style={{ display: "flex", alignItems: "center" }}>
                     <IconButton onClick={() => navigate("/history")}>

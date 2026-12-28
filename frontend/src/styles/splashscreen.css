@@ -1,0 +1,736 @@
+/* =========================================
+   APNA VIDEO - CONNECTION SPLASH SCREEN
+   Premium Dark / Neon Blue / Purple Theme
+========================================= */
+
+.apna-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #080b18;
+    color: #ffffff;
+
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+
+    isolation: isolate;
+    animation: splashFadeIn 0.8s ease both;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.splash-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
+}
+
+.splash-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(120, 130, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 130, 255, 0.035) 1px, transparent 1px);
+
+    background-size: 55px 55px;
+
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+}
+
+.splash-orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+    filter: blur(120px);
+
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.orb-one {
+    background: #5145cd;
+    top: -180px;
+    left: -120px;
+
+    animation: orbFloat 9s ease-in-out infinite alternate;
+}
+
+.orb-two {
+    background: #087fdb;
+    bottom: -200px;
+    right: -100px;
+
+    animation: orbFloat 11s ease-in-out infinite alternate-reverse;
+}
+
+.orb-three {
+    width: 300px;
+    height: 300px;
+
+    background: #923ee8;
+    top: 40%;
+    left: 40%;
+
+    opacity: 0.09;
+    animation: orbPulse 7s ease-in-out infinite;
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.splash-particles {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: #a39aff;
+    border-radius: 50%;
+
+    opacity: 0;
+
+    box-shadow: 0 0 10px #8175ff;
+
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.splash-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 650px;
+
+    padding: 25px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    text-align: center;
+}
+
+/* =========================================
+   MAIN LOGO
+========================================= */
+
+.splash-logo-container {
+    position: relative;
+
+    width: 180px;
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    animation: logoAppear 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.splash-logo-wrapper {
+    position: relative;
+    z-index: 3;
+
+    width: 125px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.splash-main-logo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 18px rgba(85, 115, 255, 0.4));
+}
+
+/* =========================================
+   EXPANDING CONNECTION RINGS
+========================================= */
+
+.connection-ring {
+    position: absolute;
+
+    width: 110px;
+    height: 110px;
+
+    border: 1px solid rgba(134, 131, 255, 0.5);
+    border-radius: 50%;
+
+    animation: ringExpand 3s ease-out infinite;
+}
+
+.ring-two {
+    animation-delay: 1s;
+}
+
+.ring-three {
+    animation-delay: 2s;
+}
+
+/* =========================================
+   BRANDING
+========================================= */
+
+.splash-brand {
+    animation: textAppear 1.2s ease both;
+    animation-delay: 0.3s;
+}
+
+.splash-brand h1 {
+    margin: 0;
+
+    font-size: clamp(27px, 5vw, 40px);
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+}
+
+.splash-brand h1 span {
+    background: linear-gradient(90deg, #6b91ff, #a47aff, #51d7f5);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.splash-brand p {
+    margin-top: 10px;
+
+    color: #929bb7;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   CONNECTION STATUS
+========================================= */
+
+.connection-status {
+    margin-top: 42px;
+
+    animation: textAppear 1.3s ease both;
+    animation-delay: 0.6s;
+}
+
+/* =========================================
+   CONNECTION AVATARS
+========================================= */
+
+.connection-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 24px;
+}
+
+.connection-avatar {
+    position: relative;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    border: 2px solid rgba(255, 255, 255, 0.5);
+
+    box-shadow: 0 0 25px rgba(108, 99, 255, 0.35);
+}
+
+.avatar-left {
+    background: linear-gradient(135deg, #4b70e8, #7549d8);
+}
+
+.avatar-right {
+    background: linear-gradient(135deg, #8e55e8, #d05cba);
+}
+
+.avatar-status {
+    position: absolute;
+
+    width: 11px;
+    height: 11px;
+
+    right: 0;
+    bottom: 0;
+
+    border-radius: 50%;
+
+    background: #40d99b;
+    border: 2px solid #080b18;
+
+    box-shadow: 0 0 10px #40d99b;
+}
+
+/* =========================================
+   CONNECTION LINE
+========================================= */
+
+.connection-line {
+    position: relative;
+
+    width: 115px;
+    height: 2px;
+
+    margin: 0 12px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(100, 130, 255, 0.1),
+        rgba(135, 115, 255, 0.6),
+        rgba(100, 130, 255, 0.1)
+    );
+}
+
+.connection-dot {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    top: 50%;
+
+    border-radius: 50%;
+    background: #a49aff;
+
+    box-shadow: 0 0 12px #9385ff;
+
+    transform: translate(-50%, -50%);
+
+    animation: dotTravel 1.8s ease-in-out infinite;
+}
+
+.dot-one {
+    animation-delay: 0s;
+}
+
+.dot-two {
+    animation-delay: 0.6s;
+}
+
+.dot-three {
+    animation-delay: 1.2s;
+}
+
+/* =========================================
+   CONNECTION TEXT
+========================================= */
+
+.connection-status h2 {
+    margin: 0;
+
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+.splash-subtitle {
+    margin-top: 10px;
+
+    color: #8992ad;
+
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   LOADING DOTS
+========================================= */
+
+.splash-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 28px;
+}
+
+.splash-loader span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #9486ff;
+
+    box-shadow: 0 0 12px rgba(148, 134, 255, 0.7);
+
+    animation: loaderBounce 1s ease-in-out infinite;
+}
+
+.splash-loader span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.splash-loader span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.splash-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 48px;
+
+    color: #727d9c;
+
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+.online-indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #40d99b;
+
+    box-shadow: 0 0 10px #40d99b;
+
+    animation: statusPulse 1.8s ease-in-out infinite;
+}
+
+/* =========================================
+   POWERED BY S-DEV
+========================================= */
+
+.splash-powered {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    gap: 8px;
+
+    z-index: 5;
+
+    animation: poweredAppear 1.5s ease both;
+    animation-delay: 1s;
+}
+
+.powered-label {
+    color: #737d99;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+}
+
+.powered-logo {
+    width: 115px;
+    height: 45px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.1));
+
+    opacity: 0.85;
+
+    transition: opacity 0.3s ease;
+}
+
+.powered-logo:hover {
+    opacity: 1;
+}
+
+/* =========================================
+   KEYFRAME ANIMATIONS
+========================================= */
+
+@keyframes splashFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes ringExpand {
+    0% {
+        transform: scale(0.65);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.75);
+        opacity: 0;
+    }
+}
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes dotTravel {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes loaderBounce {
+    0%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.5);
+    }
+
+    50% {
+        opacity: 0.75;
+        transform: translateY(-15px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-65px) scale(0.4);
+    }
+}
+
+@keyframes orbFloat {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(80px, 50px);
+    }
+}
+
+@keyframes orbPulse {
+    0%, 100% {
+        transform: scale(0.85);
+        opacity: 0.07;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.16;
+    }
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 0.5;
+        box-shadow: 0 0 5px #40d99b;
+    }
+
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 14px #40d99b;
+    }
+}
+
+@keyframes poweredAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .splash-content {
+        padding: 15px;
+    }
+
+    .splash-logo-container {
+        width: 145px;
+        height: 145px;
+    }
+
+    .splash-logo-wrapper {
+        width: 110px;
+        height: 65px;
+    }
+
+    .connection-status {
+        margin-top: 32px;
+    }
+
+    .connection-line {
+        width: 75px;
+    }
+
+    .splash-footer {
+        margin-top: 35px;
+        font-size: 10px;
+    }
+
+    .splash-powered {
+        bottom: 15px;
+    }
+
+    .powered-logo {
+        width: 95px;
+        height: 38px;
+    }
+}
+
+@media (max-height: 650px) {
+
+    .splash-logo-container {
+        width: 125px;
+        height: 125px;
+        margin-bottom: 5px;
+    }
+
+    .splash-logo-wrapper {
+        width: 105px;
+        height: 60px;
+    }
+
+    .connection-status {
+        margin-top: 20px;
+    }
+
+    .splash-footer {
+        margin-top: 22px;
+    }
+
+    .splash-powered {
+        bottom: 8px;
+    }
+
+    .powered-logo {
+        height: 30px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .apna-splash *,
+    .apna-splash *::before,
+    .apna-splash *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

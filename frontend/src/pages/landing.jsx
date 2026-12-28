@@ -13,7 +13,7 @@ export default function LandingPage() {
             <nav className="apna-nav">
                 <div className="apna-logo">
                     <div className="logo-icon">A</div>
-                    <h2>Apna<span>Video</span></h2>
+                    <h2>NEX<span>ORA</span></h2>
                 </div>
 
                 <div className="apna-nav-links">
