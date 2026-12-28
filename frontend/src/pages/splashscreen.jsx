@@ -22,17 +22,29 @@ const ConnectionSplash = ({
 
             window.speechSynthesis.cancel();
 
-            const utterance = new SpeechSynthesisUtterance(
-                "Welcome. Get ready to connect!"
+            const voices = window.speechSynthesis.getVoices();
+
+            const maleVoice = voices.find(voice =>
+                /male|david|mark|guy|christopher/i.test(voice.name)
+            ) || voices.find(voice =>
+                voice.lang === "en-US"
             );
 
-            utterance.rate = 0.95;
-            utterance.pitch = 1;
+            const utterance = new SpeechSynthesisUtterance(
+                "Welcome to NEXORA. Your connection starts here."
+            );
+
+            if (maleVoice) {
+                utterance.voice = maleVoice;
+            }
+
+            utterance.lang = "en-US";
+            utterance.rate = 0.9;
+            utterance.pitch = 0.85;
             utterance.volume = 1;
 
             window.speechSynthesis.speak(utterance);
         };
-
         playAnnouncement();
 
         // Complete splash screen
