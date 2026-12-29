@@ -710,7 +710,8 @@ export default function VideoMeetComponent() {
                             <></>
                         }
 
-                        <div className={`conferenceView ${pinnedUser ? "hasPinnedUser" : ""}`}>
+                        <div className={`conferenceView ${pinnedUser && pinnedUser !== "self" ? "hasPinnedUser" : ""
+                            }`}>
                             {videos.map((video) => (
                                 <div
                                     key={video.socketId}
