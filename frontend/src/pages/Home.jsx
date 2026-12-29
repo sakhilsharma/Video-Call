@@ -12,7 +12,7 @@ function Home() {
     const [meetingCode, setMeetingCode] = useState("");
     const [copied, setCopied] = useState(false);
     //direct console.log(userData.name)-> shows error because null.name
-    console.log(userData?.name);
+    console.log(userData);
     // 🔐 Random code generator
     const generateMeetingCode = (length = 8) => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -24,15 +24,22 @@ function Home() {
     };
 
     const handleJoinVideoCall = async () => {
+        //login verify
+        if (!userData) {
+            navigate("/auth");
+            return;
+        }
+
         if (!meetingCode) {
             console.log("Meeting code is missing");
             return;
         }
-        else{
+        else {
             console.log(meetingCode);
         }
         await addToUserHistory(meetingCode);
         navigate(`/${meetingCode}`);
+
     };
 
     const handleGenerateClick = async () => {
@@ -122,7 +129,7 @@ function Home() {
                             Login First
                         </Typography>
                     )}
-                    <h2 className="Heading">Providing Video Call To Call Your Loved Ones.</h2>
+                    <h2 className="Heading">Providing NEXORA To Call Your Loved Ones.</h2>
 
                     <h3>Enter Meeting Code or Generate:</h3>
 
@@ -133,6 +140,7 @@ function Home() {
                             placeholder="Enter code"
                             id="outlined"
                         />
+
                         <Button onClick={handleJoinVideoCall} variant="contained">JOIN</Button>
                     </div>
 

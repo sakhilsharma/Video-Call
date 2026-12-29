@@ -22,6 +22,7 @@ const server_url = server; //web socket server
 //         { "urls": "stun:stun.l.google.com:19302" }
 //     ]
 // }
+import PushPinIcon from '@mui/icons-material/PushPin';
 import axios from "axios";
 const getIceServers = async () => {
     try {
@@ -75,7 +76,10 @@ export default function VideoMeetComponent() {
     let [videos, setVideos] = useState([]);
     const videoRef = useRef([]); //list o f video  ref 
 
-
+    const [pinnedUser, setPinnedUser] = useState(null);
+    const handlePinUser = (userId) => {
+        setPinnedUser(prev => prev === userId ? null : userId);
+    };
     //if (isChrome() === false) {
     //    //webRTC works on chromium based browser : basically all browser
     //}
@@ -145,7 +149,16 @@ export default function VideoMeetComponent() {
         //as we enter into the intial lobby of joining state we need to have permissions for audio and video
         getPermissions();
     }, [])
-
+    //pin config
+    useEffect(() => {
+        if (
+            pinnedUser &&
+            pinnedUser !== "self" &&
+            !videos.some(video => video.socketId === pinnedUser)
+        ) {
+            setPinnedUser(null);
+        }
+    }, [videos, pinnedUser]);
 
 
     let getUserMediaSuccess = (stream) => {
@@ -697,34 +710,66 @@ export default function VideoMeetComponent() {
                             <></>
                         }
 
-                        <div className="conferenceView">
-                            {
-                                videos.map((video) => (
-                                    <div key={video.socketId}>
-                                        <video
-                                            className="conferenceClients"
-                                            data-socket={video.socketId}
-                                            ref={
-                                                ref => {
-                                                    {
-                                                        if (ref && video.stream) {
-                                                            ref.srcObject = video.stream;
-                                                        }
-                                                    }
-                                                }
+                        <div className={`conferenceView ${pinnedUser ? "hasPinnedUser" : ""}`}>
+                            {videos.map((video) => (
+                                <div
+                                    key={video.socketId}
+                                    className={`videoTile ${pinnedUser === video.socketId ? "pinnedTile" : ""
+                                        }`}
+                                >
+                                    <video
+                                        className="conferenceClients"
+                                        data-socket={video.socketId}
+                                        ref={ref => {
+                                            if (ref && video.stream) {
+                                                ref.srcObject = video.stream;
                                             }
-                                            autoPlay
-                                        >
-                                        </video>
-                                    </div>
-                                ))
-                            }
+                                        }}
+                                        autoPlay
+                                        playsInline
+                                    />
+
+                                    <span className="participantName">
+                                        Participant
+                                    </span>
+
+                                    <IconButton
+                                        className={`pinButton ${pinnedUser === video.socketId ? "activePin" : ""
+                                            }`}
+                                        onClick={() => handlePinUser(video.socketId)}
+                                        title={
+                                            pinnedUser === video.socketId
+                                                ? "Unpin participant"
+                                                : "Pin participant"
+                                        }
+                                        size="small"
+                                    >
+                                        <PushPinIcon />
+                                    </IconButton>
+                                </div>
+                            ))}
                         </div>
 
 
-                        <div className="selfViewWrapper">
-                            <video className='meetUserVideo' ref={localVideoRef} autoPlay muted></video>
+                        <div className={`selfViewWrapper ${pinnedUser === "self" ? "pinnedSelf" : ""}`}>
+                            <video
+                                className="meetUserVideo"
+                                ref={localVideoRef}
+                                autoPlay
+                                muted
+                                playsInline
+                            />
+
                             <span className="selfViewLabel">You</span>
+
+                            <IconButton
+                                className={`pinButton ${pinnedUser === "self" ? "activePin" : ""}`}
+                                onClick={() => handlePinUser("self")}
+                                title={pinnedUser === "self" ? "Unpin yourself" : "Pin yourself"}
+                                size="small"
+                            >
+                                <PushPinIcon />
+                            </IconButton>
                         </div>
 
                         <div className="buttonContainer">
