@@ -739,12 +739,13 @@
     object-fit: contain;
 }
 
-/* Other participants stay in right sidebar */
+/* Other participants — smaller when another user is pinned */
 .conferenceView.hasPinnedUser > div:not(.pinnedTile) {
     position: relative;
     width: 100%;
-    max-width: 200px;
-    flex-shrink: 0;
+    max-width: 120px !important;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
 }
 
 /* Scrollbar */
@@ -1003,8 +1004,8 @@
   right: 0;
   top: 0;
   bottom: 0;
-  height: 100%;
-  width: 26rem;
+  height: 90%;
+  width: 20rem;
   background: #f8f7fc;
   border-radius: 16px 0 0 16px;
   box-shadow: -8px 0 30px rgba(0, 0, 0, 0.25);
@@ -1132,7 +1133,7 @@
 
 @media screen and (max-width: 1024px) {
   .chatRoom {
-    width: 24rem;
+    width: 29rem;
   }
 }
 
