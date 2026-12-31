@@ -1,150 +1,409 @@
-/* ===== Meeting Room ===== */
+/*MEETING ROOM - RESPONSIVE GRID LAYOUT */
+
 .meetVideoContainer {
   position: relative;
-  height: 100vh;
+  display: grid;
+
+  /* Desktop: 65% main area + 35% participants */
+  grid-template-columns: 65% 35%;
+  grid-template-rows: 1fr;
+
   width: 100vw;
+  height: 100vh;
   overflow: hidden;
-  background: radial-gradient(circle at 20% 20%, #2d2452 0%, #1a1533 45%, #0f0c1f 100%);
-  display: flex;
-  flex-direction: column;
+
+  background: radial-gradient(circle at 20% 20%,
+      #2d2452 0%,
+      #1a1533 45%,
+      #0f0c1f 100%);
+  box-sizing: border-box;
 }
 
-/* Self view — picture-in-picture style instead of loose corner video */
+
+/*  PARTICIPANT SIDEBAR*/
+
+.conferenceView {
+  position: relative;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  padding: 15px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+
+/* Individual participant tile */
+
+.conferenceView>div {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  width: 100%;
+  max-width: none;
+
+  aspect-ratio: 16 / 9;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #171717;
+  box-sizing: border-box;
+}
+
+
+/* Participant video */
+
+.conferenceClients {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/*PINNED REMOTE PARTICIPANT */
+
+.conferenceView.hasPinnedUser {
+  grid-column: 2;
+
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+/* Pinned video occupies top-left */
+
+.conferenceView.hasPinnedUser>.pinnedTile {
+  position: fixed !important;
+
+  top: 0 !important;
+  left: 0 !important;
+
+  width: 50vw !important;
+  height: 47vh !important;
+
+  max-width: none !important;
+  aspect-ratio: auto !important;
+
+  flex: none !important;
+
+  z-index: 25 !important;
+
+  border: 2px solid #6366f1;
+  border-radius: 14px;
+}
+
+
+/* Fill pinned video */
+
+.conferenceView.hasPinnedUser .pinnedTile .conferenceClients {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* Other participants remain in sidebar */
+
+.conferenceView.hasPinnedUser>div:not(.pinnedTile) {
+  position: relative;
+
+  width: 100%;
+  max-width: none !important;
+
+  aspect-ratio: 16 / 9;
+
+  flex: 0 0 auto;
+}
+
+
+/* ==========================================
+   SELF VIDEO
+========================================== */
+
 .selfViewWrapper {
   position: absolute;
+
   bottom: 6.5rem;
   left: 1.5rem;
+
+  width: auto;
+  height: 22vh;
+
   z-index: 20;
+
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
   border: 2px solid rgba(255, 255, 255, 0.15);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  transition: all 0.3s ease;
 }
+
+
+/* Normal self video */
 
 .meetUserVideo {
   display: block;
-  height: 22vh;
-  min-height: 140px;
+
+  height: 100%;
   width: auto;
+
   max-width: 28vw;
+
   object-fit: cover;
   background: #000;
 }
 
-.selfViewLabel {
-  position: absolute;
-  bottom: 6px;
-  left: 8px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-family: 'Segoe UI', sans-serif;
-  letter-spacing: 0.3px;
+
+/* ==========================================
+   PINNED SELF VIDEO
+========================================== */
+
+.selfViewWrapper.pinnedSelf {
+  position: fixed !important;
+
+  top: 0 !important;
+  left: 0 !important;
+
+  bottom: auto !important;
+
+  width: 50vw !important;
+  height: 47vh !important;
+
+  max-width: none !important;
+
+  z-index: 25 !important;
+
+  border: 2px solid #6366f1;
+  border-radius: 14px;
 }
 
-/* Floating glass control bar */
+
+/* Self video fills pinned area */
+
+.selfViewWrapper.pinnedSelf .meetUserVideo {
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+  min-height: 0 !important;
+
+  object-fit: cover;
+}
+
+
+/* ==========================================
+   SELF VIDEO LABEL
+========================================== */
+
+.selfViewLabel {
+  position: absolute;
+
+  bottom: 6px;
+  left: 8px;
+
+  background: rgba(0, 0, 0, 0.55);
+
+  color: #fff;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  padding: 2px 8px;
+
+  border-radius: 6px;
+  z-index: 30;
+}
+
+
+/* ==========================================
+   PIN BUTTON
+========================================== */
+
+.pinButton {
+  position: absolute !important;
+
+  top: 12px;
+  right: 12px;
+
+  z-index: 100 !important;
+
+  background: rgba(0, 0, 0, 0.75) !important;
+  color: white !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  pointer-events: auto !important;
+}
+
+.pinButton:hover,
+.pinButton.activePin {
+  background: #6366f1 !important;
+}
+
+
+/* ==========================================
+   MEETING CONTROLS
+========================================== */
+
 .buttonContainer {
   position: absolute;
+
   left: 50%;
   bottom: 1.75rem;
+
   transform: translateX(-50%);
+
   display: flex;
   align-items: center;
+
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
+
   background: rgba(20, 16, 40, 0.55);
+
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
+
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+
   z-index: 30;
+
   width: auto;
-  text-align: initial;
 }
 
 .buttonContainer .MuiIconButton-root {
   width: 3rem;
   height: 3rem;
-  transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.buttonContainer .MuiIconButton-root:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
 }
 
 .buttonContainer svg {
   font-size: 1.6rem;
 }
 
-/* Conference / participant grid */
-/* Remote participants — vertical sidebar on right */
-.conferenceView {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    bottom: 6rem;
 
-    width: 220px;
+/* ==========================================
+   SCROLLBAR
+========================================== */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-
-    padding: 10px;
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    z-index: 10;
-}
-
-/* Individual participant tile */
-.conferenceView > div {
-    position: relative;
-    flex: 0 0 auto;
-
-    width: 100%;
-    max-width: 200px;
-    aspect-ratio: 16 / 9;
-
-    border-radius: 12px;
-    overflow: hidden;
-
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: #171717;
-}
-
-/* Remote video */
-.conferenceClients {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Scrollbar */
 .conferenceView::-webkit-scrollbar {
-    width: 5px;
+  width: 5px;
 }
 
 .conferenceView::-webkit-scrollbar-thumb {
-    background: #6366f1;
-    border-radius: 10px;
+  background: #6366f1;
+  border-radius: 10px;
 }
-@media (max-width: 768px) {
-    .conferenceView {
-        width: 130px;
-        right: 5px;
-        top: 10px;
-    }
 
-    .conferenceView > div {
-        max-width: 120px;
-    }
+
+/* ==========================================
+   TABLET AND MOBILE
+   50% MAIN + 50% PARTICIPANTS
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .meetVideoContainer {
+    grid-template-columns: 50% 50%;
+  }
+
+  .conferenceView {
+    padding: 10px 5px;
+    gap: 10px;
+  }
+
+  .conferenceView>div {
+    width: 100%;
+  }
+
+  .meetUserVideo {
+    max-width: 45vw;
+  }
+
+  .selfViewWrapper.pinnedSelf {
+    width: 50vw !important;
+    height: 47vh !important;
+  }
+
+  .conferenceView.hasPinnedUser>.pinnedTile {
+    width: 50vw !important;
+    height: 47vh !important;
+  }
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+  .meetVideoContainer {
+    grid-template-columns: 50% 50%;
+  }
+
+  .conferenceView {
+    padding: 8px 4px;
+    gap: 8px;
+  }
+
+  .conferenceView>div {
+    border-radius: 8px;
+  }
+
+  .selfViewWrapper {
+    left: 5px;
+    bottom: 5rem;
+  }
+
+  .meetUserVideo {
+    max-width: 45vw;
+  }
+
+  .buttonContainer {
+    bottom: 1rem;
+    gap: 2px;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .buttonContainer .MuiIconButton-root {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .conferenceView.hasPinnedUser>.pinnedTile,
+  .selfViewWrapper.pinnedSelf {
+    width: 50vw !important;
+    height: 47vh !important;
+  }
 }
 
 /* ===== Lobby ===== */
@@ -349,16 +608,16 @@
 }
 
 .closeButton {
-  
+
   width: 40px;
   height: 40px;
   margin-bottom: 2rem;
   background-color: #6951c7;
-  
+
   border-radius: 50%;
-  
+
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  
+
   z-index: 10;
 }
 
@@ -508,8 +767,8 @@
   .chatRoom {
     width: 92%;
     right: 4%;
-    top: 3%;
-    bottom: 3%;
+    top: 24%;
+    bottom: 13%;
     height: auto;
     border-radius: 16px;
   }
@@ -518,72 +777,74 @@
 
 /* Participant video tile */
 .videoTile {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
 /* Always visible pin button */
 .pinButton {
-    position: absolute !important;
-    top: 12px;
-    right: 12px;
-    z-index: 100 !important;
+  position: absolute !important;
+  top: 12px;
+  right: 12px;
+  z-index: 100 !important;
 
-    background: rgba(0, 0, 0, 0.75) !important;
-    color: white !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  color: white !important;
 
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 /* Hover effect */
 .pinButton:hover {
-    background: #6366f1 !important;
+  background: #6366f1 !important;
 }
 
 /* Pinned state */
 .pinButton.activePin {
-    background: #6366f1 !important;
+  background: #6366f1 !important;
 }
+
 /* Self-view pin button */
 .selfViewWrapper {
-    position: absolute;
-    bottom: 6.5rem;
-    left: 1.5rem;
-    z-index: 20;
-    transition: all 0.3s ease;
+  position: absolute;
+  bottom: 6.5rem;
+  left: 1.5rem;
+  z-index: 20;
+  transition: all 0.3s ease;
 }
 
 /* Enlarge self video when pinned */
 .selfViewWrapper.pinnedSelf {
-    top: 0;
-    left: 0;
-    bottom: auto;
+  top: 0;
+  left: 0;
+  bottom: auto;
 
-    width: 50vw;
-    height: 50vh;
+  width: 50vw;
+  height: 50vh;
 
-    z-index: 15;
-    border: 2px solid #6366f1;
-    border-radius: 14px;
+  z-index: 15;
+  border: 2px solid #6366f1;
+  border-radius: 14px;
 }
 
 /* Make video fill pinned area */
 .selfViewWrapper.pinnedSelf .meetUserVideo {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    min-height: 0;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  object-fit: cover;
 }
 
 /* Keep pin button visible */
 .selfViewWrapper .pinButton {
-    opacity: 1 !important;
-    visibility: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
+
 /* ===== Meeting Room ===== */
 .meetVideoContainer {
   position: relative;
@@ -670,114 +931,114 @@
 /* Conference / participant grid */
 /* Remote participants — vertical sidebar on right */
 .conferenceView {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    bottom: 6rem;
-    width: 220px;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  bottom: 6rem;
+  width: 220px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 
-    padding: 10px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    z-index: 10;
-    box-sizing: border-box;
+  padding: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 10;
+  box-sizing: border-box;
 }
 
 /* Individual participant tile */
-.conferenceView > div {
-    position: relative;
-    flex: 0 0 auto;
-    width: 100%;
-    max-width: 200px;
-    aspect-ratio: 16 / 9;
+.conferenceView>div {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 16 / 9;
 
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: #171717;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #171717;
 }
 
 /* Remote video */
 .conferenceClients {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ===== When remote participant is pinned ===== */
 .conferenceView.hasPinnedUser {
-    width: 25%;
-    right: 0;
-    top: 1rem;
-    bottom: 6rem;
-    padding: 10px;
+  width: 25%;
+  right: 0;
+  top: 1rem;
+  bottom: 6rem;
+  padding: 10px;
 }
 
 /* Pinned participant occupies left 75% */
 .conferenceView.hasPinnedUser .pinnedTile {
-    position: fixed !important;
-    top: 1rem;
-    left: 1rem;
+  position: fixed !important;
+  top: 1rem;
+  left: 1rem;
 
-    width: calc(75% - 2rem) !important;
-    height: calc(100vh - 2rem) !important;
+  width: calc(75% - 2rem) !important;
+  height: calc(100vh - 2rem) !important;
 
-    max-width: none !important;
-    aspect-ratio: auto !important;
-    z-index: 15;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  z-index: 15;
 }
 
 /* Fill pinned area */
 .conferenceView.hasPinnedUser .pinnedTile .conferenceClients {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Other participants — smaller when another user is pinned */
-.conferenceView.hasPinnedUser > div:not(.pinnedTile) {
-    position: relative;
-    width: 100%;
-    max-width: 120px !important;
-    aspect-ratio: 16 / 9;
-    flex: 0 0 auto;
+.conferenceView.hasPinnedUser>div:not(.pinnedTile) {
+  position: relative;
+  width: 100%;
+  max-width: 120px !important;
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
 }
 
 /* Scrollbar */
 .conferenceView::-webkit-scrollbar {
-    width: 5px;
+  width: 5px;
 }
 
 .conferenceView::-webkit-scrollbar-thumb {
-    background: #6366f1;
-    border-radius: 10px;
+  background: #6366f1;
+  border-radius: 10px;
 }
 
 /* Mobile */
 @media (max-width: 768px) {
-    .conferenceView {
-        width: 130px;
-        right: 5px;
-        top: 10px;
-    }
+  .conferenceView {
+    width: 130px;
+    right: 5px;
+    top: 10px;
+  }
 
-    .conferenceView > div {
-        max-width: 120px;
-    }
+  .conferenceView>div {
+    max-width: 120px;
+  }
 
-    .conferenceView.hasPinnedUser {
-        width: 30%;
-    }
+  .conferenceView.hasPinnedUser {
+    width: 30%;
+  }
 
-    .conferenceView.hasPinnedUser .pinnedTile {
-        width: calc(70% - 1rem) !important;
-        left: 0.5rem;
-    }
+  .conferenceView.hasPinnedUser .pinnedTile {
+    width: calc(70% - 1rem) !important;
+    left: 0.5rem;
+  }
 }
 
 /* ===== Lobby ===== */
@@ -982,16 +1243,16 @@
 }
 
 .closeButton {
-  
+
   width: 40px;
   height: 40px;
   margin-bottom: 2rem;
   background-color: #6951c7;
-  
+
   border-radius: 50%;
-  
+
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  
+
   z-index: 10;
 }
 
@@ -1131,18 +1392,23 @@
   background: linear-gradient(135deg, #5e42c6, #3e2a94);
 }
 
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1400px) {
   .chatRoom {
-    width: 29rem;
+    width: 56%;
+    right: 5%;
+    top: 22%;
+    bottom: 15%;
+    height: auto;
+     border-radius: 16px;
   }
 }
 
 @media screen and (max-width: 480px) {
   .chatRoom {
-    width: 92%;
-    right: 4%;
-    top: 3%;
-    bottom: 3%;
+    width: 56%;
+    right: 5%;
+    top: 35%;
+    bottom: 15%;
     height: auto;
     border-radius: 16px;
   }
@@ -1151,69 +1417,70 @@
 
 /* Participant video tile */
 .videoTile {
-    position: relative;
-    overflow: hidden;
-    border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
 /* Always visible pin button */
 .pinButton {
-    position: absolute !important;
-    top: 12px;
-    right: 12px;
-    z-index: 100 !important;
+  position: absolute !important;
+  top: 12px;
+  right: 12px;
+  z-index: 100 !important;
 
-    background: rgba(0, 0, 0, 0.75) !important;
-    color: white !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  color: white !important;
 
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
 }
 
 /* Hover effect */
 .pinButton:hover {
-    background: #6366f1 !important;
+  background: #6366f1 !important;
 }
 
 /* Pinned state */
 .pinButton.activePin {
-    background: #6366f1 !important;
+  background: #6366f1 !important;
 }
+
 /* Self-view pin button */
 .selfViewWrapper {
-    position: absolute;
-    bottom: 6.5rem;
-    left: 1.5rem;
-    z-index: 20;
-    transition: all 0.3s ease;
+  position: absolute;
+  bottom: 6.5rem;
+  left: 1.5rem;
+  z-index: 20;
+  transition: all 0.3s ease;
 }
 
 /* Enlarge self video when pinned */
 .selfViewWrapper.pinnedSelf {
-    top: 0;
-    left: 0;
-    bottom: auto;
+  top: 0;
+  left: 0;
+  bottom: auto;
 
-    width: 50vw;
-    height: 50vh;
+  width: 50vw;
+  height: 50vh;
 
-    z-index: 15;
-    border: 2px solid #6366f1;
-    border-radius: 14px;
+  z-index: 15;
+  border: 2px solid #6366f1;
+  border-radius: 14px;
 }
 
 /* Make video fill pinned area */
 .selfViewWrapper.pinnedSelf .meetUserVideo {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    min-height: 0;
-    object-fit: cover;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  object-fit: cover;
 }
 
 /* Keep pin button visible */
 .selfViewWrapper .pinButton {
-    opacity: 1 !important;
-    visibility: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }

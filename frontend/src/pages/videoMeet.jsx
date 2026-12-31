@@ -77,9 +77,20 @@ export default function VideoMeetComponent() {
     const videoRef = useRef([]); //list o f video  ref 
 
     const [pinnedUser, setPinnedUser] = useState(null);
-    const handlePinUser = (userId) => {
-        setPinnedUser(prev => prev === userId ? null : userId);
+    const handlePinUser = (socketId) => {
+        setPinnedUser((prev) =>
+            prev === socketId ? null : socketId
+        );
     };
+
+    const chatDisplayRef = useRef(null);
+
+    useEffect(() => {
+        if (showModal && chatDisplayRef.current) {
+            chatDisplayRef.current.scrollTop =
+                chatDisplayRef.current.scrollHeight;
+        }
+    }, [messages, showModal]);
     //if (isChrome() === false) {
     //    //webRTC works on chromium based browser : basically all browser
     //}
@@ -674,7 +685,7 @@ export default function VideoMeetComponent() {
                                 </IconButton>
                             </div>
 
-                            <div className="chattingDisplay">
+                            <div className="chattingDisplay" ref={chatDisplayRef}>
                                 {
                                     messages.length !== 0 ? messages.map((item, index) => {
                                         return (
@@ -709,7 +720,6 @@ export default function VideoMeetComponent() {
                         </div> :
                             <></>
                         }
-
                         <div className={`conferenceView ${pinnedUser && pinnedUser !== "self" ? "hasPinnedUser" : ""
                             }`}>
                             {videos.map((video) => (
@@ -717,11 +727,12 @@ export default function VideoMeetComponent() {
                                     key={video.socketId}
                                     className={`videoTile ${pinnedUser === video.socketId ? "pinnedTile" : ""
                                         }`}
+                                    onClick={() => handlePinUser(video.socketId)}
                                 >
                                     <video
                                         className="conferenceClients"
                                         data-socket={video.socketId}
-                                        ref={ref => {
+                                        ref={(ref) => {
                                             if (ref && video.stream) {
                                                 ref.srcObject = video.stream;
                                             }
@@ -735,14 +746,9 @@ export default function VideoMeetComponent() {
                                     </span>
 
                                     <IconButton
-                                        className={`pinButton ${pinnedUser === video.socketId ? "activePin" : ""
-                                            }`}
-                                        onClick={() => handlePinUser(video.socketId)}
-                                        title={
-                                            pinnedUser === video.socketId
-                                                ? "Unpin participant"
-                                                : "Pin participant"
-                                        }
+                                        className="pinButton"
+                                        tabIndex={-1}
+                                        aria-label="Pin participant"
                                         size="small"
                                     >
                                         <PushPinIcon />
@@ -751,8 +757,11 @@ export default function VideoMeetComponent() {
                             ))}
                         </div>
 
-
-                        <div className={`selfViewWrapper ${pinnedUser === "self" ? "pinnedSelf" : ""}`}>
+                        <div
+                            className={`selfViewWrapper ${pinnedUser === "self" ? "pinnedSelf" : ""
+                                }`}
+                            onClick={() => handlePinUser("self")}
+                        >
                             <video
                                 className="meetUserVideo"
                                 ref={localVideoRef}
@@ -761,12 +770,14 @@ export default function VideoMeetComponent() {
                                 playsInline
                             />
 
-                            <span className="selfViewLabel">You</span>
+                            <span className="selfViewLabel">
+                                You
+                            </span>
 
                             <IconButton
-                                className={`pinButton ${pinnedUser === "self" ? "activePin" : ""}`}
-                                onClick={() => handlePinUser("self")}
-                                title={pinnedUser === "self" ? "Unpin yourself" : "Pin yourself"}
+                                className="pinButton"
+                                tabIndex={-1}
+                                aria-label="Pin yourself"
                                 size="small"
                             >
                                 <PushPinIcon />
